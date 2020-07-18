@@ -1,3 +1,5 @@
+Currently not available online. 
+
 ## What is a Course?
 Here is an example response from our online Flask API endpoint
 ```
@@ -48,57 +50,7 @@ Key/Attribute | Value
 "units" | int
 "waitlisted" | int
 
-
-
-
-## UC Irvine -- Zot your courses easier and responsibly
-The motivation of CourseCake is to make it easier to develop tools like AntPlanner and Antscoper, and promote a responsible use of WebSoc by not abusing its resources.
-
-All of the latest scraped data is stored in a local database, which avoids congesting WebSoc and allows successful requests even when WebSoc is down.
-
-Endpoints that do directly query WebSoc are ratelimited and follow usage rates similar to other UCI Irvine course helper wesbites.
-
-
-
-## Installation
-
-#### Clone repository
-`git clone https://github.com/nananananate/CourseScraper`
-
-#### Create Python virtual environment
-
-There are a good amount of depencies for this project -- it will be good practice to use a virtual environment, albeit not necessary.
-
-On macOS and Linux:
-`python3 -m venv env`
-
-On Windows:
-`py -m venv env`
-The second argument is the location to create the virtual environment. Generally, you can just create this in your project and call it env.
-
-
-#### Activate virtual encironment
-On macOS and Linux:
-`source env/bin/activate`
-
-On Windows Command Line:
-`.\env\Scripts\activate.bat`
-
-One Windows Powershell
-`.\env\Scripts\activate.ps1`
-
-#### Navigate to the repository folder and install packages
-`pip install -r requirements.txt`
-
-
-
-
-
-# Documentation
-## RESTful API
-
-Currently not available online. See below for deploying the Flask Web App locally.
-
+## API Endpoints
 
 ### `/api/uci/courses/all`
 Returns all UCI courses
