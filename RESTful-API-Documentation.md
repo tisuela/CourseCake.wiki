@@ -54,14 +54,14 @@ Key/Attribute | Value
 
 ## API Endpoints `/api`
 
-### `/uci/courses/all`
+### All courses `/uci/courses/all`
 Returns all UCI courses
 
-### `/uci/courses/search`
+### Search Courses `/uci/courses/search`
 Query our database for courses
 
 Here are the supported search parameters:
-Paramaeter | Value | Comments
+Parameter | Value | Comments
 --- | --- | ---
 "code" | String | Search by course code (returns one course)
 "department" | String | Search by department with matching code (See department codes on WebSoc)
@@ -70,6 +70,7 @@ Paramaeter | Value | Comments
 "building" | String | Search by building 
 "notlocation" | String | Excludes courses in buildings/room containing this string
 "notinstructor" | String  | Excludes courses whos instructor contains this string
+
 Usage:
 ```
 /api/uci/courses/search?instructor=pattis&units=4&department=compsci
@@ -77,20 +78,43 @@ Usage:
 /api/uci/courses/search?notinstructor=badprof&notlocation=badlocation
 ```
 
-### `/uci/courses/live-search`
-Queries courses retrieved directly from the univerisiy's course scheduling website.
+### Live Search Courses `/uci/courses/live-search`
+Queries courses retrieved directly from the university's course scheduling website.
 Same usage as `/uci/courses/search`.
 
 Here are the supported search parameters:
-Paramaeter | Value
---- | ---
-"code" | String
-"department" | String       
-"instructor" | String
-"breadth" | String
-"starttime" | String (ex: 8:00am)
-"endtime" | String (ex: 8:00am)
-"title" | String
-"units" | String or int
+Parameter | Value | comment
+--- | --- | ---
+"code" | String |
+"department" | String |       
+"instructor" | String |
+"breadth" | String | GE requirement (ex: GE-2)
+"starttime" | String | (ex: 8:00am)
+"endtime" | String | (ex: 8:00am)
+"title" | String | 
+"units" | String or int | 
 
-You must specify one of the following parameters: `code`, `department`, `instructor`, or `breadth`
+You must specify one of the following parameters: `code`, `department`, `instructor`, or `breadth`.
+
+## API Examples
+
+### Python
+```
+import requests
+
+# URL to the Search API endpoint
+url = "http://coursecake.tisuela.com/api/uci/courses/search"    
+
+# search parameters for the GET request
+searchParams = {
+    "department": "compsci",
+    "notinstructor": "badprof",
+    "units": "4"
+}
+
+# send request
+response = requests.get(url, params=searchParams)
+
+# view body of response
+print(response.text)
+```
