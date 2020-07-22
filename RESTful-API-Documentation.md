@@ -1,4 +1,4 @@
-Currently not available online. 
+## [coursecake.tisuela.com/api](https://coursecake.tisuela.com/api)
 
 ## What is a Course?
 Here is an example response from our online Flask API endpoint
