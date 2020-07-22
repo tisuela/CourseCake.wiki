@@ -3,11 +3,21 @@ CourseCake is sliced (haha get it?) into to parts -- a standalone scraper packag
 This section will cover the usability of the standalone scraper package.
 
 ## CourseScraper `coursecake.scrapers.course_scraper`
+`CourseScraper` is the main class in which you can access all scraper classes and their functions -- you should not have to import any of the other scrapers.
+
+The long term plan -- IF this project continues -- is to have support for multiple universities by having a scraper for each university. Currently, only UC Irvine is supported. Regardless, this is the motivation behind the `scrapers` module, to only have to import a few classes for complete usability (`CourseScraper`, `Scraper`, and `Course`).
+
+Thus, `CourseScraper` has methods to return a university's specific `Scraper`, so you don't have to make an import for that specific school.
 
 Importing CourseScraper:
 ```
 from coursecake.scrapers.course_scraper import CourseScraper
 ```
+
+### `CourseScraper.getUciScraper() -> Scraper`
+Returns UC Irvine's specific scraper. All specific scrapers inherit from the Scraper class, so for usability, the expected return value is a `Scraper` object (although a `UciScraper` object would also be valid and more specific).
+
+From this `Scraper` object you can return all of the university's courses, query specific courses, save the courses to a file, etc. All information returned from this `Scraper` object comes from the university's course schedule website -- it will be the latest data and you need internet connection to allow the `Scraper` to make requests to their website.
 
 ### `CourseScraper.getAllUciCourses() -> dict`
 
