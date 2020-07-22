@@ -19,20 +19,25 @@ Returns UC Irvine's specific scraper. All specific scrapers inherit from the Scr
 
 From this `Scraper` object you can return all of the university's courses, query specific courses, save the courses to a file, etc. All information returned from this `Scraper` object comes from the university's course schedule website -- it will be the latest data and you need internet connection to allow the `Scraper` to make requests to their website.
 
-### `CourseScraper.getAllUciCourses() -> dict`
+## Scraper `coursecake.scrapers.scraper`
 
-From CourseScraper, you can load all UCI courses as a dictionary of `Course`
-Usage:
+
+### `Scraper.scrape() -> dict`
+
+Loads all of the university's courses for the latest term as a dictionary of `Course`, with their course code as the key. Each course is accessible by their key -- their course code (a String).
+
+For any university, this `.scrape()` will take around a minute to complete, since it must iterate over several pages of courses from the course schedule website to collect all courses.
+ 
+Example usage:
 ```
-scraper = CourseScraper()
-courses = scraper.getAllUCICourses()
+scraper = CourseScraper().getUciScraper()
+courses = scraper.scrape()
 ```
-Courses are loaded in chunks; it will take a minute for all courses to be collected.
 
-### `CourseScraper.getCourses(args: dict) -> dict`
+### `Scraper.getCourses(args: dict) -> dict`
 
-Get the latest course information (directly scraped from web) on courses fulfilling search criteria.
-`args` is a `dict` in which you specify search parameters and their values. 
+Get the latest course information (directly scraped from web) on courses fulfilling search criteria. Returns results as a dictionary of `Course`, with their course code as the key
+`args` is a `dict` in which you specify search parameters and their values. Keys and value formats are the same throughout all universities (currently only one, UC Irvine lol)
 
 Here are the currently supported arguments: 
 
@@ -56,6 +61,7 @@ args = {
   "units": 4
   }
 
+scraper = CourseScraper().getUciScraper()
 courses = scraper.getCourses(args)
 ```
 
