@@ -14,7 +14,7 @@ Importing CourseScraper:
 from coursecake.scrapers.course_scraper import CourseScraper
 ```
 
-### `CourseScraper.getUciScraper() -> Scraper`
+### Get University's Scraper `CourseScraper.getUciScraper() -> Scraper`
 Returns UC Irvine's specific scraper. All specific scrapers inherit from the Scraper class, so for usability, the expected return value is a `Scraper` object (although a `UciScraper` object would also be valid and more specific).
 
 From this `Scraper` object you can return all of the university's courses, query specific courses, save the courses to a file, etc. All information returned from this `Scraper` object comes from the university's course schedule website -- it will be the latest data and you need internet connection to allow the `Scraper` to make requests to their website.
@@ -22,7 +22,7 @@ From this `Scraper` object you can return all of the university's courses, query
 ## Scraper `coursecake.scrapers.scraper`
 
 
-### `Scraper.scrape() -> dict`
+### Get all courses `Scraper.scrape() -> dict`
 
 Loads all of the university's courses for the latest term as a dictionary of `Course`, with their course code as the key. Each course is accessible by their key -- their course code (a String).
 
@@ -34,7 +34,7 @@ scraper = CourseScraper().getUciScraper()
 courses = scraper.scrape()
 ```
 
-### `Scraper.getCourses(args: dict) -> dict`
+### Search specific courses `Scraper.getCourses(args: dict) -> dict`
 
 Get the latest course information (directly scraped from web) on courses fulfilling search criteria. Returns results as a dictionary of `Course`, with their course code as the key
 `args` is a `dict` in which you specify search parameters and their values. Keys and value formats are the same throughout all universities (currently only one, UC Irvine lol)
