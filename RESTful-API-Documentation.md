@@ -50,12 +50,12 @@ Key/Attribute | Value
 "units" | int
 "waitlisted" | int
 
-## API Endpoints
+## API Endpoints `/api`
 
-### `/api/uci/courses/all`
+### `/uci/courses/all`
 Returns all UCI courses
 
-### `/api/uci/courses/search`
+### `/uci/courses/search`
 Query our database for courses
 
 Here are the supported search parameters:
@@ -75,9 +75,9 @@ Usage:
 /api/uci/courses/search?notinstructor=badprof&notlocation=badlocation
 ```
 
-### `/api/uci/courses/live-search`
+### `/uci/courses/live-search`
 Queries courses retrieved directly from the univerisiy's course scheduling website.
-Same usage as `/api/uci/courses/search`.
+Same usage as `/uci/courses/search`.
 
 Here are the supported search parameters:
 Paramaeter | Value
