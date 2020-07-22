@@ -1,3 +1,7 @@
+CourseCake is sliced (haha get it?) into to parts -- a standalone scraper package `coursecake.scrapers`, and a web app package `coursecake.flaskapp` built on top of the scraper package.
+
+This section will cover the usability of the standalone scraper package.
+
 ## CourseScraper `coursecake.scrapers.course_scraper`
 
 Importing CourseScraper:
