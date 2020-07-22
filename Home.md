@@ -1,5 +1,5 @@
 # WE ARE NOW ONLINE
-#### All API endpoints accessible from [coursecake.tisuela.com](http://coursecake.tisuela.com)
+#### All API endpoints accessible from [coursecake.tisuela.com/api](https://coursecake.tisuela.com/api)
 (You should get a 404 error if u visit rn but that's ok)
 
 
